@@ -31,7 +31,8 @@ RUN python -m pip install --no-cache-dir \
     torchaudio==2.6.0+cu124 \
     --index-url https://download.pytorch.org/whl/cu124
 
-RUN python -m pip install --no-cache-dir \
+RUN python -m pip install --no-cache-dir --ignore-installed blinker \
+    && python -m pip install --no-cache-dir \
     numpy \
     pandas \
     scikit-learn \
@@ -40,7 +41,8 @@ RUN python -m pip install --no-cache-dir \
     transformers \
     datasets \
     accelerate \
-    safetensors
+    safetensors \
+    flask
 
 WORKDIR /workspace
 
